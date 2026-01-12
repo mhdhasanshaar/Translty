@@ -8,30 +8,33 @@ export const processMedia = async (
   targetLanguage?: string,
   modelName: string = 'gemini-3-pro-preview'
 ): Promise<TranscriptionResponse> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Use provided key or fallback to environment variable
+  const apiKey = "AIzaSyD6LUK1Pavc-67vP1IskdYUSTDsN0Po6zo" || process.env.API_KEY;
+  const ai = new GoogleGenAI({ apiKey });
 
   const isTranslation = !!targetLanguage;
   
   const prompt = isTranslation 
-    ? `TASK: High-Fidelity Video Translation & Timestamping.
-       TARGET LANGUAGE: ${targetLanguage}
-       
-       CRITICAL INSTRUCTIONS:
-       1. Translate the spoken audio into ${targetLanguage}.
-       2. Provide a word-for-word transcription with ABSOLUTE timing precision.
-       3. Every single word MUST have 'start' and 'end' timestamps in seconds (decimal format, e.g., 1.234).
-       4. Synchronize the translated word timing exactly with the original audio source.
-       5. Response MUST be a clean JSON object.`
-    : `TASK: Ultra-High-Precision NATIVE Transcription.
-       
-       STRICT INSTRUCTIONS:
-       1. DETECT the primary language spoken in the video.
-       2. TRANSCRIBE the audio STRICTLY in its ORIGINAL language (e.g., if the audio is Arabic, the text MUST be Arabic).
-       3. DO NOT TRANSLATE TO ENGLISH unless the original audio is English.
-       4. Provide word-level timestamps ('start' and 'end' in seconds) for EVERY word.
-       5. Ensure millisecond-level precision (e.g., 0.452).
-       6. If words are slurred, identify them using context but maintain native characters.
-       7. Response MUST be a clean JSON object following the schema.`;
+  ? `ACT AS: A Professional Motion Graphics Subtitle Specialist.
+     TASK: High-Fidelity Video Translation & Micro-Timing.
+     TARGET LANGUAGE: ${targetLanguage}
+     
+     STRICT PROTOCOL:
+     1. AUDIO ANALYSIS: Transcribe the audio first, then translate it into ${targetLanguage}.
+     2. WORD-LEVEL PRECISION: Assign 'start' and 'end' timestamps to EVERY SINGLE WORD.
+     3. SYNC: The translated word's timing must reflect exactly when the corresponding meaning is spoken in the original audio.
+     4. FORMAT: Timestamps must be in seconds (e.g., 1.450).
+     5. RTL HANDLING: Ensure Arabic characters are preserved correctly in the JSON string.
+     6. OUTPUT: Return ONLY a valid JSON object. No conversational text.`
+  : `ACT AS: An Expert Audio-to-Text Synchronization Engine.
+     TASK: Ultra-High-Precision NATIVE Transcription.
+     
+     STRICT PROTOCOL:
+     1. NATIVE ONLY: Detect the language and transcribe it EXACTLY as spoken. Do not translate.
+     2. KARAOKE TIMING: Provide millisecond-level precision (e.g., 0.125) for every word. 
+     3. ZERO GAP: Ensure there are no large logical gaps between words unless there is actual silence.
+     4. ARABIC DIACRITICS: If the audio is Arabic, focus on clear word boundaries.
+     5. OUTPUT: Return ONLY a valid JSON object according to the schema.`;
 
   try {
     const response = await ai.models.generateContent({
