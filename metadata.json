@@ -1,5 +1,5 @@
 {
-  "name": "Copy of Transly Studio",
+  "name": "Transly Studio",
   "description": "A high-precision video transcription app using Gemini 2.0 Flash to generate word-level timestamps with a centered karaoke-style overlay.",
   "requestFramePermissions": []
 }
