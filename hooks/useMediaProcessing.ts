@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { processMedia } from '../services/geminiService';
-import { WordTiming, TranscriptionResponse } from '../types';
+import { WordTiming } from '../types';
 
 interface MediaData {
   base64: string;
@@ -114,8 +114,8 @@ export const useMediaProcessing = () => {
   const [transcription, setTranscription] = useState<WordTiming[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // Default to Gemini 2.0 Flash (Exp) as it has higher quotas and better speed than 3-pro
-  const [selectedModel, setSelectedModel] = useState<'gemini-2.0-flash-exp' | 'gemini-1.5-pro'>('gemini-2.0-flash-exp');
+  // Default to Gemini 1.5 Flash (Most Stable, High Quota)
+  const [selectedModel, setSelectedModel] = useState<'gemini-1.5-flash' | 'gemini-2.0-flash-exp'>('gemini-1.5-flash');
   const [targetLang, setTargetLang] = useState('English');
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {

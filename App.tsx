@@ -183,9 +183,9 @@ const App: React.FC = () => {
                     <div className="flex flex-col gap-2">
                       <label className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">AI Model</label>
                       <div className="flex gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800">
-                        {/* CHANGED: Default to Gemini 2.0 Flash Exp */}
-                        <button onClick={() => setSelectedModel('gemini-2.0-flash-exp')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-2.0-flash-exp' ? 'bg-[#d8a234] text-black shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash 2.0 (Fast)</button>
-                        <button onClick={() => setSelectedModel('gemini-1.5-pro')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-1.5-pro' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Pro 1.5</button>
+                        {/* CHANGED: Replaced Pro 1.5 with Flash 1.5 for stability */}
+                        <button onClick={() => setSelectedModel('gemini-1.5-flash')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-1.5-flash' ? 'bg-[#972587] text-white shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash 1.5 (Stable)</button>
+                        <button onClick={() => setSelectedModel('gemini-2.0-flash-exp')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-2.0-flash-exp' ? 'bg-[#d8a234] text-black shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash 2.0 (Exp)</button>
                       </div>
                     </div>
                     

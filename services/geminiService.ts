@@ -5,9 +5,9 @@ export const processMedia = async (
   base64Data: string,
   mimeType: string,
   targetLanguage?: string,
-  modelName: string = 'gemini-2.0-flash-exp'
+  modelName: string = 'gemini-1.5-flash'
 ): Promise<TranscriptionResponse> => {
-  // Directly use the provided API key to prevent browser crashes
+  // Directly use the provided API key
   const apiKey = "AIzaSyD6LUK1Pavc-67vP1IskdYUSTDsN0Po6zo";
   
   const ai = new GoogleGenAI({ apiKey });
@@ -84,7 +84,12 @@ export const processMedia = async (
     
     // Better Error Message for 429
     if (error.message?.includes("429") || error.message?.includes("RESOURCE_EXHAUSTED")) {
-      throw new Error(`Daily Quota Exceeded for ${modelName}. \n\nTip: Switch to 'Flash 2.0' model which has a higher free limit, or wait a few minutes.`);
+      throw new Error(`Daily Quota Exceeded for ${modelName}. \n\nTip: Switch to 'Flash 1.5' (Stable) or wait a few minutes.`);
+    }
+
+    // Handle 404 Model Not Found
+    if (error.message?.includes("404") || error.message?.includes("NOT_FOUND")) {
+      throw new Error(`Model ${modelName} not found. Please try switching to a different model.`);
     }
 
     throw error;
