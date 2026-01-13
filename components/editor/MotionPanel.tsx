@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { OverlaySettings, AnimationPreset, SubtitleStyle } from '../../types';
 import { Timer, Zap, Layers, AlignLeft, LayoutGrid, Type } from 'lucide-react';
@@ -50,13 +49,13 @@ const MotionPanel: React.FC<MotionPanelProps> = ({ settings, updateSetting }) =>
       </div>
 
       {/* Temporal Sync */}
-      <div className="bg-blue-500/5 border border-blue-500/10 p-6 rounded-[2rem] space-y-4">
+      <div className="bg-[#972587]/5 border border-[#972587]/10 p-6 rounded-[2rem] space-y-4">
         <div className="flex justify-between items-center">
           <div className="flex items-center gap-2">
-            <Timer className="w-4 h-4 text-blue-400" />
-            <label className="text-[10px] font-black text-blue-400 uppercase tracking-widest">Sync Offset</label>
+            <Timer className="w-4 h-4 text-[#972587]" />
+            <label className="text-[10px] font-black text-[#972587] uppercase tracking-widest">Sync Offset</label>
           </div>
-          <span className="text-[10px] font-mono text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded">
+          <span className="text-[10px] font-mono text-[#972587] bg-[#972587]/10 px-2 py-0.5 rounded">
             {settings.delayOffset > 0 ? '+' : ''}{settings.delayOffset.toFixed(2)}s
           </span>
         </div>
@@ -64,7 +63,7 @@ const MotionPanel: React.FC<MotionPanelProps> = ({ settings, updateSetting }) =>
           type="range" min="-2" max="2" step="0.05" 
           value={settings.delayOffset} 
           onChange={(e) => updateSetting('delayOffset', parseFloat(e.target.value))} 
-          className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-blue-500" 
+          className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#972587]" 
         />
         <div className="flex justify-between text-[9px] font-black uppercase text-zinc-600 px-1">
           <span>Earlier</span>

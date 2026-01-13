@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { OverlaySettings } from '../../types';
 import { Palette, Type, MoveVertical, Sparkles, BoxSelect } from 'lucide-react';
@@ -15,7 +14,7 @@ const StylePanel: React.FC<StylePanelProps> = ({ settings, updateSetting }) => {
       <div className="grid grid-cols-2 gap-4">
         <div className="bg-zinc-800/50 p-4 rounded-2xl border border-zinc-700/50 space-y-3">
           <div className="flex items-center gap-2 mb-2">
-            <Palette className="w-4 h-4 text-yellow-500" />
+            <Palette className="w-4 h-4 text-[#d8a234]" />
             <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Text Color</span>
           </div>
           <div className="flex gap-2">
@@ -32,14 +31,14 @@ const StylePanel: React.FC<StylePanelProps> = ({ settings, updateSetting }) => {
               type="text" 
               value={settings.color} 
               onChange={(e) => updateSetting('color', e.target.value)}
-              className="w-20 bg-zinc-900 border border-zinc-700 rounded-xl text-[10px] text-center font-mono uppercase text-zinc-300 focus:outline-none focus:border-yellow-500" 
+              className="w-20 bg-zinc-900 border border-zinc-700 rounded-xl text-[10px] text-center font-mono uppercase text-zinc-300 focus:outline-none focus:border-[#d8a234]" 
             />
           </div>
         </div>
 
         <div className="bg-zinc-800/50 p-4 rounded-2xl border border-zinc-700/50 space-y-3">
           <div className="flex items-center gap-2 mb-2">
-            <Sparkles className="w-4 h-4 text-purple-500" />
+            <Sparkles className="w-4 h-4 text-[#972587]" />
             <span className="text-[10px] font-black uppercase tracking-widest text-zinc-400">Glow Color</span>
           </div>
           <div className="flex gap-2">
@@ -67,13 +66,13 @@ const StylePanel: React.FC<StylePanelProps> = ({ settings, updateSetting }) => {
               <Type className="w-4 h-4 text-zinc-500" />
               <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Size Scale</label>
             </div>
-            <span className="text-[10px] font-mono text-yellow-500 bg-yellow-500/10 px-2 py-0.5 rounded">{settings.fontSize}px</span>
+            <span className="text-[10px] font-mono text-[#d8a234] bg-[#d8a234]/10 px-2 py-0.5 rounded">{settings.fontSize}px</span>
           </div>
           <input 
             type="range" min="20" max="400" step="5" 
             value={settings.fontSize} 
             onChange={(e) => updateSetting('fontSize', parseInt(e.target.value))} 
-            className="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-yellow-500 hover:accent-yellow-400" 
+            className="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#d8a234] hover:accent-[#b88a2d]" 
           />
         </div>
 
@@ -83,13 +82,13 @@ const StylePanel: React.FC<StylePanelProps> = ({ settings, updateSetting }) => {
               <MoveVertical className="w-4 h-4 text-zinc-500" />
               <label className="text-[10px] font-black text-zinc-500 uppercase tracking-widest">Vertical Position</label>
             </div>
-            <span className="text-[10px] font-mono text-blue-500 bg-blue-500/10 px-2 py-0.5 rounded">{settings.verticalOffset}%</span>
+            <span className="text-[10px] font-mono text-[#972587] bg-[#972587]/10 px-2 py-0.5 rounded">{settings.verticalOffset}%</span>
           </div>
           <input 
             type="range" min="0" max="100" step="1" 
             value={settings.verticalOffset} 
             onChange={(e) => updateSetting('verticalOffset', parseInt(e.target.value))} 
-            className="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-blue-500 hover:accent-blue-400" 
+            className="w-full h-1.5 bg-zinc-700 rounded-lg appearance-none cursor-pointer accent-[#972587] hover:accent-[#852075]" 
           />
         </div>
         

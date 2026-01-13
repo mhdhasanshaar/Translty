@@ -1,4 +1,3 @@
-
 import React, { forwardRef, useEffect, useState, useRef } from 'react';
 import SubtitleEngine from '../KaraokeOverlay';
 import { WordTiming, OverlaySettings } from '../../types';
@@ -95,7 +94,7 @@ const VideoPreview = forwardRef<HTMLVideoElement, VideoPreviewProps>(({
                     <div className="relative">
                       <div className="w-24 h-24 border-8 border-zinc-800 rounded-full"></div>
                       <div 
-                        className="absolute inset-0 w-24 h-24 border-8 border-t-yellow-500 border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"
+                        className="absolute inset-0 w-24 h-24 border-8 border-t-[#972587] border-r-transparent border-b-transparent border-l-transparent rounded-full animate-spin"
                       ></div>
                     </div>
                   </div>
@@ -114,7 +113,7 @@ const VideoPreview = forwardRef<HTMLVideoElement, VideoPreviewProps>(({
                   <div className="space-y-2">
                     <div className="h-2 w-full bg-zinc-800 rounded-full overflow-hidden">
                       <div 
-                        className="h-full bg-yellow-500 transition-all duration-300 ease-out shadow-[0_0_10px_rgba(234,179,8,0.5)]"
+                        className="h-full bg-[#d8a234] transition-all duration-300 ease-out shadow-[0_0_10px_rgba(216,162,52,0.5)]"
                         style={{ width: `${percent}%` }}
                       ></div>
                     </div>

@@ -1,4 +1,3 @@
-
 import React, { useRef, useEffect } from 'react';
 import { WordTiming } from '../../types';
 import { Clock, Edit3, Trash2 } from 'lucide-react';
@@ -35,7 +34,7 @@ const FrameEditor: React.FC<FrameEditorProps> = ({
     <div className="h-full flex flex-col bg-zinc-900/50 border border-zinc-800 rounded-[2rem] overflow-hidden backdrop-blur-md">
       <div className="flex items-center justify-between p-6 border-b border-zinc-800/50">
         <div className="flex items-center gap-3">
-           <div className="w-2 h-6 bg-blue-500 rounded-full shadow-[0_0_10px_rgba(59,130,246,0.5)]"></div>
+           <div className="w-2 h-6 bg-[#972587] rounded-full shadow-[0_0_10px_rgba(151,37,135,0.5)]"></div>
            <h3 className="text-sm font-black text-white uppercase tracking-widest">Script Editor</h3>
         </div>
         <span className="text-[10px] font-mono text-zinc-500 bg-zinc-800/50 px-3 py-1 rounded-full border border-zinc-700/50">
@@ -53,14 +52,14 @@ const FrameEditor: React.FC<FrameEditorProps> = ({
                 ref={isActive ? activeRef : null}
                 className={`group relative flex flex-col p-3 rounded-2xl border transition-all duration-300 ${
                   isActive 
-                    ? 'bg-blue-500/10 border-blue-500/50 shadow-[0_0_20px_rgba(59,130,246,0.1)] scale-105 z-10' 
+                    ? 'bg-[#972587]/10 border-[#972587]/50 shadow-[0_0_20px_rgba(151,37,135,0.1)] scale-105 z-10' 
                     : 'bg-zinc-800/40 border-transparent hover:border-zinc-700 hover:bg-zinc-800'
                 }`}
               >
                 <div className="flex justify-between items-center mb-2">
                   <button 
                     onClick={() => onSeek(item.start)} 
-                    className={`flex items-center gap-1 text-[9px] font-mono transition-colors ${isActive ? 'text-blue-400' : 'text-zinc-600 group-hover:text-zinc-400'}`}
+                    className={`flex items-center gap-1 text-[9px] font-mono transition-colors ${isActive ? 'text-[#972587]' : 'text-zinc-600 group-hover:text-zinc-400'}`}
                   >
                     <Clock className="w-3 h-3" />
                     {item.start.toFixed(2)}s
@@ -71,7 +70,7 @@ const FrameEditor: React.FC<FrameEditorProps> = ({
                   value={item.word} 
                   onChange={(e) => onWordUpdate(idx, e.target.value)} 
                   className={`bg-transparent border-none text-base font-bold w-full focus:ring-0 focus:outline-none p-0 transition-colors ${
-                    isActive ? 'text-blue-100' : 'text-zinc-400 focus:text-white'
+                    isActive ? 'text-white' : 'text-zinc-400 focus:text-white'
                   }`} 
                   dir="auto"
                 />

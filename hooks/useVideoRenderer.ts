@@ -74,7 +74,7 @@ export const useVideoRenderer = (
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `transly_studio_master.mp4`;
+      a.download = `simah_captain_master.mp4`;
       a.click();
       setIsExporting(false);
       video.muted = false;
@@ -104,7 +104,8 @@ export const useVideoRenderer = (
         
         const responsiveFontSize = (settings.fontSize / 720) * canvas.height;
         
-        ctx.font = `900 ${responsiveFontSize}px "Inter", "system-ui", sans-serif`;
+        // Use Cairo font for Arabic support
+        ctx.font = `900 ${responsiveFontSize}px "Cairo", "Inter", "system-ui", sans-serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         

@@ -9,8 +9,8 @@ import MotionPanel from './components/editor/MotionPanel';
 import { Upload, Wand2, Download, Video, Palette, Clapperboard, Type } from 'lucide-react';
 
 const LANGUAGES = [
-  { code: 'en', name: 'English' },
   { code: 'ar', name: 'Arabic' },
+  { code: 'en', name: 'English' },
   { code: 'es', name: 'Spanish' },
   { code: 'fr', name: 'French' },
   { code: 'de', name: 'German' },
@@ -18,7 +18,7 @@ const LANGUAGES = [
 ];
 
 const DEFAULT_SETTINGS: OverlaySettings = {
-  color: '#fbbf24',
+  color: '#d8a234', // Gold
   fontSize: 160,
   verticalOffset: 50,
   glowIntensity: 40,
@@ -41,6 +41,13 @@ const App: React.FC = () => {
     const saved = localStorage.getItem('transly_settings');
     return saved ? JSON.parse(saved) : DEFAULT_SETTINGS;
   });
+
+  // Ensure Arabic is default if not set
+  useEffect(() => {
+    if (!mediaData) {
+        setTargetLang('Arabic');
+    }
+  }, [mediaData, setTargetLang]);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const { isExporting, exportProgress, handleVideoExport, canvasRef } = useVideoRenderer(videoRef, transcription, settings);
@@ -85,7 +92,7 @@ const App: React.FC = () => {
   const phase = !videoSrc ? 'import' : transcription.length === 0 ? 'setup' : 'studio';
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-yellow-500 selection:text-black">
+    <div className="min-h-screen bg-zinc-950 text-zinc-100 font-sans selection:bg-[#972587] selection:text-white">
       {/* Hidden Canvas for Export */}
       <canvas ref={canvasRef} className="hidden" />
 
@@ -95,7 +102,7 @@ const App: React.FC = () => {
            <div className="w-full max-w-md space-y-8 text-center">
              <div className="relative mx-auto w-32 h-32">
                 <div className="absolute inset-0 rounded-full border-4 border-zinc-800"></div>
-                <div className="absolute inset-0 rounded-full border-4 border-yellow-500 border-t-transparent animate-spin"></div>
+                <div className="absolute inset-0 rounded-full border-4 border-[#972587] border-t-transparent animate-spin"></div>
                 <div className="absolute inset-0 flex items-center justify-center font-black text-3xl">{Math.round(exportProgress)}%</div>
              </div>
              <div>
@@ -109,17 +116,17 @@ const App: React.FC = () => {
       {/* Header */}
       <header className="fixed top-0 inset-x-0 z-40 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-900 h-16 flex items-center justify-between px-6 lg:px-12">
         <div className="flex items-center gap-3">
-          <div className="w-8 h-8 bg-yellow-500 rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(234,179,8,0.4)]">
-             <Video className="w-5 h-5 text-black" />
+          <div className="w-8 h-8 bg-[#972587] rounded-lg flex items-center justify-center shadow-[0_0_15px_rgba(151,37,135,0.4)]">
+             <Video className="w-5 h-5 text-white" />
           </div>
-          <span className="text-lg font-black tracking-tighter italic">TRANSLY<span className="text-yellow-500">STUDIO</span></span>
+          <span className="text-lg font-black tracking-tighter italic uppercase">Simah <span className="text-[#d8a234]">Captain</span></span>
         </div>
         
         {phase === 'studio' && (
            <div className="flex items-center gap-3 animate-in fade-in duration-500">
               <button 
                 onClick={handleVideoExport}
-                className="bg-zinc-100 hover:bg-white text-black px-6 py-2 rounded-full font-black text-xs uppercase tracking-widest transition-all shadow-lg flex items-center gap-2"
+                className="bg-white hover:bg-zinc-200 text-[#972587] px-6 py-2 rounded-full font-black text-xs uppercase tracking-widest transition-all shadow-lg flex items-center gap-2"
               >
                 <Download className="w-3 h-3" />
                 Export
@@ -145,7 +152,7 @@ const App: React.FC = () => {
                  <input type="file" accept="video/*" onChange={handleFileUpload} className="hidden" id="main-upload" />
                  <label 
                    htmlFor="main-upload" 
-                   className="inline-flex items-center justify-center gap-3 bg-yellow-500 hover:bg-yellow-400 text-black px-10 py-5 rounded-full font-black text-sm uppercase tracking-widest cursor-pointer transition-transform hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(234,179,8,0.3)]"
+                   className="inline-flex items-center justify-center gap-3 bg-[#972587] hover:bg-[#852075] text-white px-10 py-5 rounded-full font-black text-sm uppercase tracking-widest cursor-pointer transition-transform hover:scale-105 active:scale-95 shadow-[0_0_30px_rgba(151,37,135,0.3)]"
                  >
                    Select Video File
                  </label>
@@ -177,7 +184,7 @@ const App: React.FC = () => {
                       <label className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">AI Model</label>
                       <div className="flex gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800">
                         {/* CHANGED: Default to Gemini 2.0 Flash Exp */}
-                        <button onClick={() => setSelectedModel('gemini-2.0-flash-exp')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-2.0-flash-exp' ? 'bg-yellow-500 text-black shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash 2.0 (Fast)</button>
+                        <button onClick={() => setSelectedModel('gemini-2.0-flash-exp')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-2.0-flash-exp' ? 'bg-[#d8a234] text-black shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash 2.0 (Fast)</button>
                         <button onClick={() => setSelectedModel('gemini-1.5-pro')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-1.5-pro' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Pro 1.5</button>
                       </div>
                     </div>
@@ -186,7 +193,7 @@ const App: React.FC = () => {
 
                     <div className="flex flex-col gap-2">
                        <label className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">Target Language</label>
-                       <select value={targetLang} onChange={(e) => setTargetLang(e.target.value)} className="bg-zinc-950 border border-zinc-800 text-white text-xs font-bold rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-yellow-500/50">
+                       <select value={targetLang} onChange={(e) => setTargetLang(e.target.value)} className="bg-zinc-950 border border-zinc-800 text-white text-xs font-bold rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#972587]/50">
                          {LANGUAGES.map(l => <option key={l.code} value={l.name}>{l.name}</option>)}
                        </select>
                     </div>
@@ -195,7 +202,7 @@ const App: React.FC = () => {
                       <button 
                         onClick={() => processTranscription(false)} 
                         disabled={loading}
-                        className="bg-white hover:bg-zinc-200 text-black px-6 py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all disabled:opacity-50 flex items-center gap-2"
+                        className="bg-white hover:bg-zinc-200 text-zinc-900 px-6 py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all disabled:opacity-50 flex items-center gap-2"
                       >
                         <Wand2 className="w-4 h-4" />
                         Transcribe
@@ -203,7 +210,7 @@ const App: React.FC = () => {
                       <button 
                         onClick={() => processTranscription(true)} 
                         disabled={loading}
-                        className="bg-yellow-500 hover:bg-yellow-400 text-black px-6 py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all disabled:opacity-50 shadow-[0_0_20px_rgba(234,179,8,0.2)]"
+                        className="bg-[#972587] hover:bg-[#852075] text-white px-6 py-4 rounded-xl font-black text-xs uppercase tracking-widest transition-all disabled:opacity-50 shadow-[0_0_20px_rgba(151,37,135,0.3)]"
                       >
                         Translate
                       </button>
@@ -217,15 +224,15 @@ const App: React.FC = () => {
               <div className="lg:col-span-4 flex flex-col h-[calc(100vh-140px)] animate-in slide-in-from-right duration-500">
                 {/* Tab Header */}
                 <div className="flex p-1 bg-zinc-900 rounded-2xl mb-4 border border-zinc-800">
-                  <button onClick={() => setActiveTab('content')} className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'content' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}>
+                  <button onClick={() => setActiveTab('content')} className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'content' ? 'bg-[#972587] text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}>
                     <Type className="w-4 h-4" />
                     <span className="text-[10px] font-black uppercase tracking-widest">Content</span>
                   </button>
-                  <button onClick={() => setActiveTab('visuals')} className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'visuals' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}>
+                  <button onClick={() => setActiveTab('visuals')} className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'visuals' ? 'bg-[#972587] text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}>
                     <Palette className="w-4 h-4" />
                     <span className="text-[10px] font-black uppercase tracking-widest">Visuals</span>
                   </button>
-                  <button onClick={() => setActiveTab('motion')} className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'motion' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}>
+                  <button onClick={() => setActiveTab('motion')} className={`flex-1 py-3 rounded-xl flex items-center justify-center gap-2 transition-all ${activeTab === 'motion' ? 'bg-[#972587] text-white shadow-lg' : 'text-zinc-500 hover:text-zinc-300'}`}>
                     <Clapperboard className="w-4 h-4" />
                     <span className="text-[10px] font-black uppercase tracking-widest">Motion</span>
                   </button>
