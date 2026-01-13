@@ -1,4 +1,3 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
 import { TranscriptionResponse } from "../types";
 
@@ -6,7 +5,7 @@ export const processMedia = async (
   base64Data: string,
   mimeType: string,
   targetLanguage?: string,
-  modelName: string = 'gemini-3-pro-preview'
+  modelName: string = 'gemini-2.0-flash-exp'
 ): Promise<TranscriptionResponse> => {
   // Directly use the provided API key to prevent browser crashes
   const apiKey = "AIzaSyD6LUK1Pavc-67vP1IskdYUSTDsN0Po6zo";
@@ -80,8 +79,14 @@ export const processMedia = async (
     if (!jsonStr) throw new Error("No response from AI");
     
     return JSON.parse(jsonStr) as TranscriptionResponse;
-  } catch (error) {
+  } catch (error: any) {
     console.error("Gemini Media Processing Error:", error);
+    
+    // Better Error Message for 429
+    if (error.message?.includes("429") || error.message?.includes("RESOURCE_EXHAUSTED")) {
+      throw new Error(`Daily Quota Exceeded for ${modelName}. \n\nTip: Switch to 'Flash 2.0' model which has a higher free limit, or wait a few minutes.`);
+    }
+
     throw error;
   }
 };

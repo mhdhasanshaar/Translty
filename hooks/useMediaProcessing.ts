@@ -8,7 +8,7 @@ interface MediaData {
   file?: File;
 }
 
-// --- Audio Extraction Utilities ---
+// --- Audio Extraction & Optimization Utilities ---
 
 const audioBufferToWav = (buffer: AudioBuffer): Blob => {
   const numOfChan = buffer.numberOfChannels;
@@ -66,15 +66,35 @@ const audioBufferToWav = (buffer: AudioBuffer): Blob => {
 };
 
 const extractAudio = async (file: File): Promise<{ base64: string; mimeType: string }> => {
-  // Use Web Audio API to decode the audio track
+  console.log("Starting Optimized Audio Extraction...");
+  
+  // 1. Decode the original audio
   const arrayBuffer = await file.arrayBuffer();
   const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
-  const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+  const originalBuffer = await audioContext.decodeAudioData(arrayBuffer);
   
-  // Convert to WAV
-  const wavBlob = audioBufferToWav(audioBuffer);
+  // 2. Downsample to 16kHz Mono (Standard for Speech AI, reduces size by ~80%)
+  const targetSampleRate = 16000;
+  const targetChannels = 1;
+  const offlineCtx = new OfflineAudioContext(
+    targetChannels,
+    originalBuffer.duration * targetSampleRate,
+    targetSampleRate
+  );
+
+  const source = offlineCtx.createBufferSource();
+  source.buffer = originalBuffer;
+  source.connect(offlineCtx.destination);
+  source.start();
+
+  console.log(`Resampling from ${originalBuffer.sampleRate}Hz to ${targetSampleRate}Hz...`);
+  const resampledBuffer = await offlineCtx.startRendering();
+
+  // 3. Convert to WAV
+  const wavBlob = audioBufferToWav(resampledBuffer);
+  console.log(`Optimized Audio Size: ${(wavBlob.size / 1024 / 1024).toFixed(2)} MB`);
   
-  // Convert Blob to Base64
+  // 4. Convert Blob to Base64
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onloadend = () => {
@@ -94,7 +114,8 @@ export const useMediaProcessing = () => {
   const [transcription, setTranscription] = useState<WordTiming[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [selectedModel, setSelectedModel] = useState<'gemini-3-pro-preview' | 'gemini-3-flash-preview'>('gemini-3-pro-preview');
+  // Default to Gemini 2.0 Flash (Exp) as it has higher quotas and better speed than 3-pro
+  const [selectedModel, setSelectedModel] = useState<'gemini-2.0-flash-exp' | 'gemini-1.5-pro'>('gemini-2.0-flash-exp');
   const [targetLang, setTargetLang] = useState('English');
 
   const handleFileUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -129,19 +150,15 @@ export const useMediaProcessing = () => {
     try {
       const language = shouldTranslate ? targetLang : undefined;
       
-      // OPTIMIZATION: Extract audio to save bandwidth
-      // Default to original data
+      // OPTIMIZATION: Extract & Downsample Audio
       let dataToProcess = { base64: mediaData.base64, mimeType: mediaData.type };
 
       if (mediaData.file && mediaData.type.startsWith('video/')) {
         try {
-          console.log("Starting client-side audio extraction...");
           const audioData = await extractAudio(mediaData.file);
           dataToProcess = audioData;
-          console.log(`Audio extracted successfully. New payload type: ${audioData.mimeType}`);
         } catch (e) {
           console.warn("Audio extraction failed, falling back to full video upload:", e);
-          // Fallback implicitly occurs as dataToProcess retains original values
         }
       }
 

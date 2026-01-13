@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useEffect } from 'react';
 import { useMediaProcessing } from './hooks/useMediaProcessing';
 import { useVideoRenderer } from './hooks/useVideoRenderer';
@@ -177,8 +176,9 @@ const App: React.FC = () => {
                     <div className="flex flex-col gap-2">
                       <label className="text-[10px] font-black uppercase text-zinc-500 tracking-widest">AI Model</label>
                       <div className="flex gap-2 p-1 bg-zinc-950 rounded-xl border border-zinc-800">
-                        <button onClick={() => setSelectedModel('gemini-3-pro-preview')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-3-pro-preview' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Pro</button>
-                        <button onClick={() => setSelectedModel('gemini-3-flash-preview')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-3-flash-preview' ? 'bg-yellow-500 text-black shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash</button>
+                        {/* CHANGED: Default to Gemini 2.0 Flash Exp */}
+                        <button onClick={() => setSelectedModel('gemini-2.0-flash-exp')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-2.0-flash-exp' ? 'bg-yellow-500 text-black shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Flash 2.0 (Fast)</button>
+                        <button onClick={() => setSelectedModel('gemini-1.5-pro')} className={`px-4 py-2 rounded-lg text-[10px] font-black uppercase tracking-wider transition-all ${selectedModel === 'gemini-1.5-pro' ? 'bg-zinc-800 text-white shadow-lg' : 'text-zinc-600 hover:text-zinc-400'}`}>Pro 1.5</button>
                       </div>
                     </div>
                     
