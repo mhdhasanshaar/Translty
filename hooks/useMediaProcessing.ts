@@ -1,5 +1,4 @@
-
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { processMedia } from '../services/geminiService';
 import { WordTiming, TranscriptionResponse } from '../types';
 

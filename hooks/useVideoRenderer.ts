@@ -1,5 +1,4 @@
-
-import { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { WordTiming, OverlaySettings } from '../types';
 
 export const useVideoRenderer = (
