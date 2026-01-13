@@ -8,6 +8,86 @@ interface MediaData {
   file?: File;
 }
 
+// --- Audio Extraction Utilities ---
+
+const audioBufferToWav = (buffer: AudioBuffer): Blob => {
+  const numOfChan = buffer.numberOfChannels;
+  const length = buffer.length * numOfChan * 2 + 44;
+  const outBuffer = new ArrayBuffer(length);
+  const view = new DataView(outBuffer);
+  const channels = [];
+  let i;
+  let sample;
+  let offset = 0;
+  let pos = 0;
+
+  // Write WAVE Header
+  setUint32(0x46464952); // "RIFF"
+  setUint32(length - 8); // file length - 8
+  setUint32(0x45564157); // "WAVE"
+
+  setUint32(0x20746d66); // "fmt " chunk
+  setUint32(16); // length = 16
+  setUint16(1); // PCM (uncompressed)
+  setUint16(numOfChan);
+  setUint32(buffer.sampleRate);
+  setUint32(buffer.sampleRate * 2 * numOfChan); // avg. bytes/sec
+  setUint16(numOfChan * 2); // block-align
+  setUint16(16); // 16-bit (hardcoded)
+
+  setUint32(0x61746164); // "data" - chunk
+  setUint32(length - pos - 4); // chunk length
+
+  // Interleave channels
+  for (i = 0; i < buffer.numberOfChannels; i++)
+    channels.push(buffer.getChannelData(i));
+
+  while (pos < buffer.length) {
+    for (i = 0; i < numOfChan; i++) {
+      // Clamp and scale to 16-bit
+      sample = Math.max(-1, Math.min(1, channels[i][pos])); 
+      sample = (0.5 + sample < 0 ? sample * 32768 : sample * 32767) | 0; 
+      view.setInt16(44 + offset, sample, true); 
+      offset += 2;
+    }
+    pos++;
+  }
+
+  function setUint16(data: number) {
+    view.setUint16(pos, data, true);
+    pos += 2;
+  }
+  function setUint32(data: number) {
+    view.setUint32(pos, data, true);
+    pos += 4;
+  }
+
+  return new Blob([outBuffer], { type: "audio/wav" });
+};
+
+const extractAudio = async (file: File): Promise<{ base64: string; mimeType: string }> => {
+  // Use Web Audio API to decode the audio track
+  const arrayBuffer = await file.arrayBuffer();
+  const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+  const audioBuffer = await audioContext.decodeAudioData(arrayBuffer);
+  
+  // Convert to WAV
+  const wavBlob = audioBufferToWav(audioBuffer);
+  
+  // Convert Blob to Base64
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      const base64 = (reader.result as string).split(',')[1];
+      resolve({ base64, mimeType: 'audio/wav' });
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(wavBlob);
+  });
+};
+
+// --- Hook Implementation ---
+
 export const useMediaProcessing = () => {
   const [videoSrc, setVideoSrc] = useState<string | null>(null);
   const [mediaData, setMediaData] = useState<MediaData | null>(null);
@@ -48,7 +128,24 @@ export const useMediaProcessing = () => {
     setError(null);
     try {
       const language = shouldTranslate ? targetLang : undefined;
-      const result = await processMedia(mediaData.base64, mediaData.type, language, selectedModel);
+      
+      // OPTIMIZATION: Extract audio to save bandwidth
+      // Default to original data
+      let dataToProcess = { base64: mediaData.base64, mimeType: mediaData.type };
+
+      if (mediaData.file && mediaData.type.startsWith('video/')) {
+        try {
+          console.log("Starting client-side audio extraction...");
+          const audioData = await extractAudio(mediaData.file);
+          dataToProcess = audioData;
+          console.log(`Audio extracted successfully. New payload type: ${audioData.mimeType}`);
+        } catch (e) {
+          console.warn("Audio extraction failed, falling back to full video upload:", e);
+          // Fallback implicitly occurs as dataToProcess retains original values
+        }
+      }
+
+      const result = await processMedia(dataToProcess.base64, dataToProcess.mimeType, language, selectedModel);
       setTranscription(result.transcription);
     } catch (err: any) {
       console.error(err);
