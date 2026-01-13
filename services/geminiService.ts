@@ -8,8 +8,13 @@ export const processMedia = async (
   targetLanguage?: string,
   modelName: string = 'gemini-3-pro-preview'
 ): Promise<TranscriptionResponse> => {
-  // Use provided key or fallback to environment variable
-  const apiKey = "AIzaSyD6LUK1Pavc-67vP1IskdYUSTDsN0Po6zo" || process.env.API_KEY;
+  // Directly use the provided API key to avoid "process is not defined" errors in the browser
+  const apiKey = "AIzaSyD6LUK1Pavc-67vP1IskdYUSTDsN0Po6zo";
+  
+  if (!apiKey) {
+    throw new Error("API Key is missing.");
+  }
+
   const ai = new GoogleGenAI({ apiKey });
 
   const isTranslation = !!targetLanguage;
