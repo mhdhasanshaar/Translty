@@ -1,3 +1,4 @@
+
 import { GoogleGenAI, Type } from "@google/genai";
 import { TranscriptionResponse } from "../types";
 
@@ -7,8 +8,10 @@ export const processMedia = async (
   targetLanguage?: string,
   modelName: string = 'gemini-3-pro-preview'
 ): Promise<TranscriptionResponse> => {
-  // Use process.env.API_KEY directly as required by guidelines
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Directly use the provided API key to prevent browser crashes
+  const apiKey = "AIzaSyD6LUK1Pavc-67vP1IskdYUSTDsN0Po6zo";
+  
+  const ai = new GoogleGenAI({ apiKey });
 
   const isTranslation = !!targetLanguage;
   
